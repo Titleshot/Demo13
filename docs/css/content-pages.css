@@ -1,0 +1,179 @@
+/* Content pages — FAQ, Terms, Privacy, Responsible Gambling */
+
+.content-page,
+.faq-page,
+.terms-page {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: clamp(16px, 4vw, 28px) auto clamp(24px, 5vw, 48px);
+    padding: clamp(24px, 5vw, 48px) clamp(20px, 4vw, 32px);
+    padding-left: max(clamp(20px, 4vw, 32px), env(safe-area-inset-left));
+    padding-right: max(clamp(20px, 4vw, 32px), env(safe-area-inset-right));
+    background: linear-gradient(165deg, rgba(20, 28, 45, 0.6) 0%, rgba(10, 14, 26, 0.8) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: clamp(16px, 4vw, 20px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3), 0 0 60px rgba(0, 212, 255, 0.05);
+}
+
+.content-page h1,
+.faq-page h1,
+.terms-page h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.6rem, 4.5vw, 2rem);
+    letter-spacing: 2px;
+    margin-bottom: clamp(8px, 2vw, 16px);
+    color: #fff;
+}
+
+.content-page .updated,
+.terms-page .updated {
+    color: rgba(0, 255, 255, 0.7);
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+.content-page h2,
+.terms-page h2 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-top: clamp(20px, 4vw, 28px);
+    margin-bottom: clamp(8px, 2vw, 12px);
+    color: rgba(0, 255, 255, 0.95);
+}
+
+.content-page p,
+.content-page li,
+.terms-page p,
+.terms-page li {
+    margin-bottom: clamp(10px, 2vw, 14px);
+    line-height: 1.65;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.content-page ul,
+.terms-page ul {
+    margin-left: clamp(16px, 4vw, 24px);
+    padding-left: 4px;
+}
+
+.content-page a,
+.terms-page a {
+    color: #00ffff;
+    text-decoration: none;
+}
+
+.content-page a:hover,
+.terms-page a:hover {
+    color: #ffd700;
+}
+
+.content-back,
+.faq-back,
+.terms-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(16px, 3vw, 24px);
+    padding: 8px 0;
+    min-height: 44px;
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.content-back:hover,
+.faq-back:hover,
+.terms-back:hover { color: #ffd700; }
+
+.content-back:focus-visible,
+.faq-back:focus-visible,
+.terms-back:focus-visible {
+    outline: 2px solid rgba(0, 255, 255, 0.6);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.faq-item {
+    margin-bottom: clamp(12px, 2.5vw, 20px);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: clamp(10px, 2.5vw, 14px);
+    overflow: hidden;
+}
+
+.faq-q {
+    padding: clamp(14px, 3vw, 18px) clamp(16px, 3.5vw, 20px);
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2.2vw, 1rem);
+    color: #00ffff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.faq-q span { flex: 1; text-align: left; line-height: 1.4; }
+.faq-q i { flex-shrink: 0; transition: transform 0.2s; }
+.faq-q:hover { background: rgba(0, 212, 255, 0.08); }
+.faq-q:focus-visible { outline: 2px solid rgba(0, 255, 255, 0.5); outline-offset: -2px; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+
+.faq-a {
+    padding: 0 clamp(16px, 3.5vw, 20px);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-out;
+}
+
+.faq-item.open .faq-a { max-height: 600px; }
+
+.faq-a-inner {
+    padding: 0 0 clamp(16px, 3vw, 20px);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.6;
+    color: rgba(255, 250, 240, 0.95);
+}
+
+.rg-highlight {
+    background: rgba(255, 215, 0, 0.12);
+    border-left: 4px solid #ffd700;
+    padding: clamp(12px, 2.5vw, 16px) clamp(14px, 3vw, 18px);
+    margin: clamp(16px, 3vw, 20px) 0;
+    border-radius: 0 clamp(8px, 2vw, 12px) clamp(8px, 2vw, 12px) 0;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.5;
+}
+
+.terms-page .terms-link { color: #00ffff; text-decoration: none; font-weight: 600; }
+.terms-page .terms-link:hover { color: #ffd700; }
+
+@media (max-width: 768px) {
+    .content-page, .faq-page, .terms-page {
+        margin: clamp(12px, 3vw, 20px) clamp(12px, 3vw, 16px) clamp(24px, 5vw, 40px);
+        padding: clamp(18px, 4vw, 24px) clamp(16px, 3.5vw, 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    .content-page, .faq-page, .terms-page {
+        margin: clamp(10px, 2.5vw, 16px) clamp(10px, 2.5vw, 12px) clamp(20px, 4vw, 32px);
+        padding: clamp(16px, 4vw, 20px) clamp(14px, 3vw, 18px);
+    }
+    .content-page h1, .faq-page h1, .terms-page h1 { font-size: clamp(1.4rem, 5vw, 1.6rem); }
+    .content-page h2, .terms-page h2 { font-size: clamp(1rem, 2.8vw, 1.1rem); margin-top: clamp(18px, 4vw, 24px); }
+    .faq-q { padding: clamp(12px, 2.5vw, 16px) clamp(14px, 3vw, 18px); min-height: 44px; }
+    .rg-highlight { padding: clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 16px); font-size: clamp(0.85rem, 2vw, 0.95rem); }
+    .terms-page .terms-link { display: block; margin-bottom: 8px; }
+}
+
+@media (max-width: 360px) {
+    .content-page, .faq-page, .terms-page { margin: 8px 8px 20px; padding: 14px 12px; }
+    .content-page h1, .faq-page h1, .terms-page h1 { font-size: 1.35rem; }
+    .faq-q span { font-size: 0.9rem; }
+}
